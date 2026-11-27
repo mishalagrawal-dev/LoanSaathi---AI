@@ -1,0 +1,3541 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LoanSaathi AI</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --secondary: #0f172a;
+        --text: #1e293b;
+        --muted: #64748b;
+        --light: #f8fafc;
+        --border: #e2e8f0;
+        --success: #15803d;
+        --warning: #b45309;
+        --danger: #dc2626;
+        --white: #ffffff;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                     Roboto, Helvetica, Arial, sans-serif;
+        background: #f8fafc;
+        color: var(--text);
+        line-height: 1.5;
+    }
+
+    button,
+    input,
+    select {
+        font: inherit;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    .navbar {
+        height: 72px;
+        background: white;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 6%;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--secondary);
+    }
+
+    .brand-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+    }
+
+    .nav-demo {
+        font-size: 12px;
+        background: #eff6ff;
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-weight: 700;
+    }
+
+    /* =========================
+       LANDING PAGE
+    ========================= */
+
+    #landingPage {
+        min-height: calc(100vh - 72px);
+    }
+
+    .hero {
+        padding: 90px 6% 80px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 70px;
+        align-items: center;
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #eff6ff;
+        color: var(--primary);
+        border: 1px solid #bfdbfe;
+        border-radius: 30px;
+        padding: 8px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(42px, 6vw, 70px);
+        line-height: 1.02;
+        letter-spacing: -2px;
+        color: var(--secondary);
+        margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+        color: var(--primary);
+    }
+
+    .hero p {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 650px;
+        margin-bottom: 32px;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .primary-btn {
+        background: var(--primary);
+        color: white;
+        border: none;
+        padding: 14px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+        transition: 0.2s;
+    }
+
+    .primary-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+        background: white;
+        color: var(--secondary);
+        border: 1px solid var(--border);
+        padding: 14px 25px;
+        border-radius: 10px;
+        font-weight: 700;
+    }
+
+    .hero-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        padding: 28px;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-card-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 25px;
+    }
+
+    .hero-card-title {
+        font-weight: 800;
+    }
+
+    .hero-card-status {
+        color: var(--success);
+        background: #f0fdf4;
+        padding: 5px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .mini-loan {
+        border: 1px solid var(--border);
+        padding: 17px;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+
+    .mini-loan-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 7px;
+    }
+
+    .mini-loan-name {
+        font-weight: 700;
+    }
+
+    .mini-loan-rate {
+        color: var(--primary);
+        font-weight: 800;
+    }
+
+    .mini-loan-text {
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    /* =========================
+       FEATURES
+    ========================= */
+
+    .features {
+        background: white;
+        padding: 70px 6%;
+    }
+
+    .section-heading {
+        text-align: center;
+        max-width: 700px;
+        margin: 0 auto 40px;
+    }
+
+    .section-heading h2 {
+        font-size: 34px;
+        color: var(--secondary);
+        margin-bottom: 10px;
+    }
+
+    .section-heading p {
+        color: var(--muted);
+    }
+
+    .feature-grid {
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .feature-card {
+        padding: 25px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+    }
+
+    .feature-icon {
+        font-size: 26px;
+        margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+        margin-bottom: 7px;
+    }
+
+    .feature-card p {
+        color: var(--muted);
+        font-size: 14px;
+    }
+
+    /* =========================
+       REVIEWS
+    ========================= */
+
+    .reviews {
+        padding: 70px 6%;
+    }
+
+    .review-grid {
+        max-width: 1100px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .review {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+    .review-label {
+        font-size: 10px;
+        color: var(--primary);
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+    }
+
+    .review p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .review-name {
+        font-weight: 700;
+    }
+
+    /* =========================
+       APPLICATION
+    ========================= */
+
+    #applicationPage {
+        display: none;
+        padding: 35px 5%;
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    .application-header {
+        margin-bottom: 30px;
+    }
+
+    .application-header h1 {
+        color: var(--secondary);
+        margin-bottom: 5px;
+    }
+
+    .application-header p {
+        color: var(--muted);
+    }
+
+    .stepper {
+        display: flex;
+        gap: 5px;
+        margin-bottom: 35px;
+        overflow-x: auto;
+    }
+
+    .step {
+        flex: 1;
+        min-width: 140px;
+        padding: 13px;
+        border-radius: 9px;
+        background: #e2e8f0;
+        color: #64748b;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .step.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .step.completed {
+        background: #dcfce7;
+        color: var(--success);
+    }
+
+    .form-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 30px;
+        box-shadow: 0 8px 30px rgba(15, 23, 42, 0.04);
+    }
+
+    .form-section {
+        margin-bottom: 32px;
+    }
+
+    .form-section h2 {
+        font-size: 21px;
+        margin-bottom: 5px;
+        color: var(--secondary);
+    }
+
+    .form-section-description {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 20px;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .form-group.full {
+        grid-column: 1 / -1;
+    }
+
+    label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #334155;
+    }
+
+    input,
+    select {
+        width: 100%;
+        padding: 12px 13px;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        outline: none;
+        background: white;
+    }
+
+    input:focus,
+    select:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .loan-type-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+
+    .loan-type-card {
+        border: 1px solid var(--border);
+        padding: 18px;
+        border-radius: 13px;
+        cursor: pointer;
+        transition: 0.2s;
+        background: white;
+    }
+
+    .loan-type-card:hover {
+        border-color: #93c5fd;
+    }
+
+    .loan-type-card.selected {
+        border: 2px solid var(--primary);
+        background: #eff6ff;
+    }
+
+    .loan-type-card h3 {
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .loan-type-card p {
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .loan-type-badge {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 4px 7px;
+        border-radius: 5px;
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .conditional-section {
+        display: none;
+        margin-top: 25px;
+        padding: 22px;
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        background: #f8fbff;
+    }
+
+    .conditional-section h3 {
+        margin-bottom: 5px;
+    }
+
+    .conditional-section p {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 18px;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .error-message {
+        display: none;
+        margin-top: 15px;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: var(--danger);
+        padding: 12px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .loading {
+        display: none;
+        text-align: center;
+        padding: 25px;
+        color: var(--muted);
+    }
+
+    /* =========================
+       RESULTS
+    ========================= */
+
+    #resultsPage {
+        display: none;
+        padding: 35px 5%;
+        max-width: 1250px;
+        margin: auto;
+    }
+
+    .result-header {
+        margin-bottom: 25px;
+    }
+
+    .result-header h1 {
+        color: var(--secondary);
+    }
+
+    .result-header p {
+        color: var(--muted);
+    }
+
+    .eligibility-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 22px;
+    }
+
+    .eligibility-main {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .metric {
+        padding: 18px;
+        background: #f8fafc;
+        border-radius: 12px;
+    }
+
+    .metric-label {
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+
+    .metric-value {
+        font-size: 25px;
+        font-weight: 800;
+        margin-top: 5px;
+        color: var(--secondary);
+    }
+
+    .assistance-card {
+        display: none;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 16px;
+        padding: 24px;
+        margin-bottom: 22px;
+    }
+
+    .assistance-card h2 {
+        color: var(--primary);
+        margin-bottom: 8px;
+    }
+
+    .assistance-card p {
+        color: #475569;
+        margin-bottom: 15px;
+    }
+
+    .assistance-list {
+        list-style: none;
+        display: grid;
+        gap: 7px;
+    }
+
+    .assistance-list li {
+        font-size: 14px;
+    }
+
+    .bank-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .bank-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+    }
+
+    .bank-card.selected {
+        border: 2px solid var(--primary);
+    }
+
+    .bank-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 18px;
+    }
+
+    .bank-name {
+        font-size: 20px;
+        font-weight: 800;
+    }
+
+    .demo-badge {
+        background: #fef3c7;
+        color: #92400e;
+        border: 1px solid #fde68a;
+        border-radius: 20px;
+        font-size: 9px;
+        padding: 5px 8px;
+        font-weight: 800;
+    }
+
+    .fit-score {
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary);
+    }
+
+    .bank-reasons {
+        margin: 15px 0;
+        list-style: none;
+    }
+
+    .bank-reasons li {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 6px 0;
+    }
+
+    .bank-details {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 15px 0;
+    }
+
+    .bank-detail {
+        background: #f8fafc;
+        padding: 11px;
+        border-radius: 8px;
+    }
+
+    .bank-detail span {
+        display: block;
+        font-size: 10px;
+        color: var(--muted);
+    }
+
+    .bank-detail strong {
+        font-size: 14px;
+    }
+
+    /* =========================
+       EMI
+    ========================= */
+
+    #emiSection {
+        display: none;
+        margin-top: 25px;
+    }
+
+    .emi-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    .emi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    /* =========================
+       DOCUMENTS
+    ========================= */
+
+    #documentsSection {
+        display: none;
+        margin-top: 25px;
+    }
+
+    .documents-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 25px;
+    }
+
+    .document-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .document-item:last-child {
+        border-bottom: none;
+    }
+
+    .document-name {
+        font-weight: 700;
+    }
+
+    .document-description {
+        font-size: 12px;
+        color: var(--muted);
+    }
+
+    .document-status {
+        font-size: 10px;
+        font-weight: 800;
+        padding: 5px 8px;
+        border-radius: 20px;
+        background: #f1f5f9;
+    }
+
+    /* =========================
+       FINAL
+    ========================= */
+
+    #finalSection {
+        display: none;
+        margin-top: 25px;
+    }
+
+    .final-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 35px;
+        text-align: center;
+    }
+
+    .final-icon {
+        width: 70px;
+        height: 70px;
+        margin: auto auto 15px;
+        border-radius: 50%;
+        background: #dcfce7;
+        color: var(--success);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+    }
+
+    .final-card h2 {
+        margin-bottom: 8px;
+    }
+
+    .final-card p {
+        color: var(--muted);
+        max-width: 600px;
+        margin: auto auto 20px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+        background: var(--secondary);
+        color: white;
+        padding: 35px 6%;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    footer span {
+        color: #93c5fd;
+    }
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 900px) {
+        .hero {
+            grid-template-columns: 1fr;
+        }
+
+        .feature-grid,
+        .review-grid,
+        .loan-type-grid,
+        .bank-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .navbar {
+            padding: 0 4%;
+        }
+
+        .hero {
+            padding: 60px 5%;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+        }
+
+        .feature-grid,
+        .review-grid,
+        .loan-type-grid,
+        .bank-grid,
+        .form-grid,
+        .eligibility-main,
+        .emi-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group.full {
+            grid-column: auto;
+        }
+
+        .form-card {
+            padding: 20px;
+        }
+
+        .step {
+            min-width: 120px;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+<div class="brand">
+    <div class="brand-icon">LS</div>
+    LoanSaathi AI
+</div>
+
+<div class="nav-demo">
+    HACKATHON DEMO
+</div>
+
+</nav>
+
+<!-- =========================
+     LANDING PAGE
+========================= -->
+
+<section id="landingPage">
+
+<div class="hero">
+
+    <div>
+
+        <div class="hero-badge">
+            ✦ AI-Powered Loan Assistance
+        </div>
+
+        <h1>
+            Your Smarter Path
+            <br>
+            to the <span>Right Loan</span>
+        </h1>
+
+        <p>
+            LoanSaathi AI helps users understand their loan eligibility,
+            compare suitable lender options, estimate EMIs, identify
+            required documents, and navigate the loan application journey
+            from one place.
+        </p>
+
+        <div class="hero-actions">
+
+            <button
+                class="primary-btn"
+                onclick="startApplication()"
+            >
+                Get A Loan →
+            </button>
+
+            <button
+                class="secondary-btn"
+                onclick="scrollToFeatures()"
+            >
+                Explore Features
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <div class="hero-card-header">
+
+            <div class="hero-card-title">
+                Smart Loan Matching
+            </div>
+
+            <div class="hero-card-status">
+                AI ASSISTED
+            </div>
+
+        </div>
+
+        <div class="mini-loan">
+
+            <div class="mini-loan-top">
+
+                <div class="mini-loan-name">
+                    Personal Loan
+                </div>
+
+                <div class="mini-loan-rate">
+                    Compare
+                </div>
+
+            </div>
+
+            <div class="mini-loan-text">
+                Check eligibility and suitable lender profiles.
+            </div>
+
+        </div>
+
+        <div class="mini-loan">
+
+            <div class="mini-loan-top">
+
+                <div class="mini-loan-name">
+                    Home Loan
+                </div>
+
+                <div class="mini-loan-rate">
+                    EMI
+                </div>
+
+            </div>
+
+            <div class="mini-loan-text">
+                Estimate repayment based on your requested amount.
+            </div>
+
+        </div>
+
+        <div class="mini-loan">
+
+            <div class="mini-loan-top">
+
+                <div class="mini-loan-name">
+                    Education Loan
+                </div>
+
+                <div class="mini-loan-rate">
+                    Guide
+                </div>
+
+            </div>
+
+            <div class="mini-loan-text">
+                Understand documents and application requirements.
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <h2>Everything in one loan journey</h2>
+
+        <p>
+            LoanSaathi AI brings eligibility, comparison and
+            application guidance together.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🧠</div>
+
+            <h3>AI Eligibility</h3>
+
+            <p>
+                Estimate how much you may be able to borrow
+                based on your financial profile.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🏦</div>
+
+            <h3>Lender Matching</h3>
+
+            <p>
+                Compare lender profiles using income,
+                credit score, amount and employment criteria.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">📄</div>
+
+            <h3>Document Guidance</h3>
+
+            <p>
+                View the documents associated with the selected
+                lender profile.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">💰</div>
+
+            <h3>EMI Calculator</h3>
+
+            <p>
+                Calculate estimated EMI, total payment and
+                total interest.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🤝</div>
+
+            <h3>Application Assistance</h3>
+
+            <p>
+                Understand the next steps when your requested
+                amount is above estimated eligibility.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">🔍</div>
+
+            <h3>Transparent Comparison</h3>
+
+            <p>
+                See important lender criteria and matching
+                reasons before choosing an option.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- DEMO REVIEWS -->
+
+<section class="reviews">
+
+    <div class="section-heading">
+
+        <h2>Demo Customer Reviews</h2>
+
+        <p>
+            Sample reviews shown for hackathon demonstration only.
+        </p>
+
+    </div>
+
+
+    <div class="review-grid">
+
+        <div class="review">
+
+            <div class="review-label">
+                Demo Customer
+            </div>
+
+            <p>
+                "The eligibility explanation made it easier
+                to understand which loan amount I could explore."
+            </p>
+
+            <div class="review-name">
+                Demo Customer 01
+            </div>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="review-label">
+                Demo Customer
+            </div>
+
+            <p>
+                "I could compare different lender profiles
+                without filling the application again."
+            </p>
+
+            <div class="review-name">
+                Demo Customer 02
+            </div>
+
+        </div>
+
+
+        <div class="review">
+
+            <div class="review-label">
+                Demo Customer
+            </div>
+
+            <p>
+                "The document section clearly showed what
+                would be needed for the selected lender."
+            </p>
+
+            <div class="review-name">
+                Demo Customer 03
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+
+<!-- =========================
+     APPLICATION PAGE
+========================= -->
+
+<section id="applicationPage">
+
+<div class="application-header">
+
+    <h1>Loan Application</h1>
+
+    <p>
+        Tell us about your loan requirement and financial profile.
+    </p>
+
+</div>
+
+
+<div class="stepper">
+
+    <div class="step active" id="step1">
+        1. Loan Details
+    </div>
+
+    <div class="step" id="step2">
+        2. Financial Profile
+    </div>
+
+    <div class="step" id="step3">
+        3. AI Eligibility
+    </div>
+
+    <div class="step" id="step4">
+        4. Lender Match
+    </div>
+
+    <div class="step" id="step5">
+        5. Documents
+    </div>
+
+</div>
+
+
+<div class="form-card">
+
+    <!-- LOAN TYPE -->
+
+    <div class="form-section">
+
+        <h2>Choose Your Loan Type</h2>
+
+        <div class="form-section-description">
+            Select the type of loan you are looking for.
+        </div>
+
+        <div
+            class="loan-type-grid"
+            id="loanTypeContainer"
+        >
+            Loading loan types...
+        </div>
+
+    </div>
+
+
+    <!-- BASIC DETAILS -->
+
+    <div class="form-section">
+
+        <h2>Basic Details</h2>
+
+        <div class="form-section-description">
+            Enter demo information for this hackathon application.
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="name">
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Demo Customer"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="age">
+                    Age
+                </label>
+
+                <input
+                    type="number"
+                    id="age"
+                    placeholder="30"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- LOAN DETAILS -->
+
+    <div class="form-section">
+
+        <h2>Loan Requirement</h2>
+
+        <div class="form-section-description">
+            Enter the amount and repayment period you want to explore.
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label for="loanAmount">
+                    Requested Amount (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="loanAmount"
+                    placeholder="2000000"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="tenure">
+                    Preferred Tenure (Months)
+                </label>
+
+                <input
+                    type="number"
+                    id="tenure"
+                    placeholder="240"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label for="loanPurpose">
+                    Loan Purpose
+                </label>
+
+                <input
+                    type="text"
+                    id="loanPurpose"
+                    placeholder="Example: Home Purchase"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONDITIONAL HOME -->
+
+    <div
+        class="conditional-section"
+        id="homeSection"
+    >
+
+        <h3>🏠 Property Details</h3>
+
+        <p>
+            Provide the property information associated with the
+            home loan.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Property Type
+                </label>
+
+                <select id="propertyType">
+
+                    <option value="">
+                        Select property type
+                    </option>
+
+                    <option value="Residential Property">
+                        Residential Property
+                    </option>
+
+                    <option value="Apartment">
+                        Apartment
+                    </option>
+
+                    <option value="Independent House">
+                        Independent House
+                    </option>
+
+                    <option value="Plot">
+                        Plot
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Property Value (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="propertyValue"
+                    placeholder="3000000"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Property Location
+                </label>
+
+                <input
+                    type="text"
+                    id="propertyLocation"
+                    placeholder="Demo Location"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONDITIONAL VEHICLE -->
+
+    <div
+        class="conditional-section"
+        id="vehicleSection"
+    >
+
+        <h3>🚗 Vehicle Details</h3>
+
+        <p>
+            Provide information about the vehicle you want to finance.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Vehicle Type
+                </label>
+
+                <select id="vehicleType">
+
+                    <option value="">
+                        Select vehicle type
+                    </option>
+
+                    <option value="Car">
+                        Car
+                    </option>
+
+                    <option value="Two Wheeler">
+                        Two Wheeler
+                    </option>
+
+                    <option value="Commercial Vehicle">
+                        Commercial Vehicle
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Vehicle Model
+                </label>
+
+                <input
+                    type="text"
+                    id="vehicleModel"
+                    placeholder="Demo Vehicle Model"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Vehicle Price (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="vehiclePrice"
+                    placeholder="1000000"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONDITIONAL EDUCATION -->
+
+    <div
+        class="conditional-section"
+        id="educationSection"
+    >
+
+        <h3>🎓 Education Details</h3>
+
+        <p>
+            Enter information about the education expense.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Course
+                </label>
+
+                <input
+                    type="text"
+                    id="educationCourse"
+                    placeholder="B.Tech / MBA / etc."
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Institution
+                </label>
+
+                <input
+                    type="text"
+                    id="educationInstitution"
+                    placeholder="Demo Institution"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Education Cost (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="educationCost"
+                    placeholder="500000"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONDITIONAL BUSINESS -->
+
+    <div
+        class="conditional-section"
+        id="businessSection"
+    >
+
+        <h3>💼 Business Details</h3>
+
+        <p>
+            Provide basic business information for the loan assessment.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Business Type
+                </label>
+
+                <input
+                    type="text"
+                    id="businessType"
+                    placeholder="Retail / Manufacturing"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Business Name
+                </label>
+
+                <input
+                    type="text"
+                    id="businessName"
+                    placeholder="Demo Business"
+                >
+
+            </div>
+
+
+            <div class="form-group full">
+
+                <label>
+                    Annual Turnover (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="businessTurnover"
+                    placeholder="5000000"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONDITIONAL GOLD -->
+
+    <div
+        class="conditional-section"
+        id="goldSection"
+    >
+
+        <h3>🪙 Gold Details</h3>
+
+        <p>
+            Enter demo information about the gold asset.
+        </p>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Gold Weight (grams)
+                </label>
+
+                <input
+                    type="number"
+                    id="goldWeight"
+                    placeholder="50"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Estimated Gold Value (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="goldValue"
+                    placeholder="300000"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FINANCIAL PROFILE -->
+
+    <div class="form-section">
+
+        <h2>Financial Profile</h2>
+
+        <div class="form-section-description">
+            These values are used by the demo eligibility model.
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+
+                <label>
+                    Employment Type
+                </label>
+
+                <select id="employmentType">
+
+                    <option value="">
+                        Select employment
+                    </option>
+
+                    <option value="Salaried">
+                        Salaried
+                    </option>
+
+                    <option value="Self-employed">
+                        Self-employed
+                    </option>
+
+                    <option value="Business Owner">
+                        Business Owner
+                    </option>
+
+                    <option value="Student">
+                        Student
+                    </option>
+
+                    <option value="Farmer">
+                        Farmer
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Monthly Income (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="monthlyIncome"
+                    placeholder="60000"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Employment Duration (Months)
+                </label>
+
+                <input
+                    type="number"
+                    id="employmentDuration"
+                    placeholder="36"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Existing EMI (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="existingEmi"
+                    placeholder="5000"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Monthly Expenses (₹)
+                </label>
+
+                <input
+                    type="number"
+                    id="monthlyExpenses"
+                    placeholder="20000"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Credit Score
+                </label>
+
+                <input
+                    type="number"
+                    id="creditScore"
+                    placeholder="750"
+                >
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="error-message"
+        id="formError"
+    ></div>
+
+
+    <div
+        class="loading"
+        id="formLoading"
+    >
+        Creating your LoanSaathi AI profile...
+    </div>
+
+
+    <div class="form-actions">
+
+        <button
+            class="secondary-btn"
+            onclick="goHome()"
+        >
+            ← Back
+        </button>
+
+        <button
+            class="primary-btn"
+            onclick="submitApplication()"
+        >
+            Check AI Eligibility →
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- =========================
+     RESULTS PAGE
+========================= -->
+
+<section id="resultsPage">
+
+<div class="result-header">
+
+    <h1>LoanSaathi AI Results</h1>
+
+    <p>
+        Your profile has been analyzed using the demo eligibility
+        and lender-matching system.
+    </p>
+
+</div>
+
+
+<!-- ELIGIBILITY -->
+
+<div class="eligibility-card">
+
+    <h2>AI Eligibility Estimate</h2>
+
+    <br>
+
+    <div
+        class="eligibility-main"
+        id="eligibilityMetrics"
+    ></div>
+
+    <br>
+
+    <p id="eligibilityMessage"></p>
+
+    <small>
+        This is a demo estimate and does not represent actual
+        lender approval.
+    </small>
+
+</div>
+
+
+<!-- ASSISTANCE -->
+
+<div
+    class="assistance-card"
+    id="assistanceCard"
+>
+
+    <h2>🤝 LoanSaathi AI Assistance</h2>
+
+    <p>
+        Your requested amount is above the current estimated
+        eligibility. LoanSaathi AI can help you explore suitable
+        options for your requested amount.
+    </p>
+
+    <ul class="assistance-list">
+
+        <li>
+            ✓ Understand why your estimated eligibility is lower
+        </li>
+
+        <li>
+            ✓ Identify lender profiles that may better match
+            your requirements
+        </li>
+
+        <li>
+            ✓ Compare available loan options
+        </li>
+
+        <li>
+            ✓ Show documents associated with the selected lender
+        </li>
+
+        <li>
+            ✓ Guide you through the application process
+        </li>
+
+        <li>
+            ✓ Explain the next steps for lender coordination
+        </li>
+
+    </ul>
+
+</div>
+
+
+<!-- BANK MATCHES -->
+
+<div class="eligibility-card">
+
+    <h2>Suitable Lender Profiles</h2>
+
+    <p style="color:#64748b;font-size:13px;margin-top:5px;">
+        Current results use synthetic lender profiles for the
+        hackathon demo.
+    </p>
+
+    <br>
+
+    <div
+        class="bank-grid"
+        id="bankResults"
+    ></div>
+
+</div>
+
+
+<!-- EMI -->
+
+<div id="emiSection">
+
+    <div class="emi-card">
+
+        <h2>Selected Lender EMI</h2>
+
+        <p
+            id="selectedBankName"
+            style="color:#64748b;margin-top:5px;"
+        ></p>
+
+        <div
+            class="emi-grid"
+            id="emiMetrics"
+        ></div>
+
+    </div>
+
+</div>
+
+
+<!-- DOCUMENTS -->
+
+<div id="documentsSection">
+
+    <div class="documents-card">
+
+        <h2>Documents Required</h2>
+
+        <p
+            id="documentsBankName"
+            style="color:#64748b;margin:5px 0 15px;"
+        ></p>
+
+        <div id="documentsList"></div>
+
+        <br>
+
+        <small>
+            Document verification is simulated for this
+            hackathon demo. Do not upload real financial or
+            identity documents here.
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- FINAL -->
+
+<div id="finalSection">
+
+    <div class="final-card">
+
+        <div class="final-icon">
+            ✓
+        </div>
+
+        <h2>
+            Your Loan Journey is Ready
+        </h2>
+
+        <p>
+            You have explored your estimated eligibility,
+            lender profile options, EMI and document requirements.
+            In a real deployment, LoanSaathi would coordinate
+            the next application steps with the selected lender.
+        </p>
+
+        <button
+            class="primary-btn"
+            onclick="goHome()"
+        >
+            Start New Application
+        </button>
+
+    </div>
+
+</div>
+
+</section>
+
+<footer>
+
+<strong>LoanSaathi AI</strong>
+<br><br>
+
+Smart loan assistance for a better borrowing journey.
+
+<br><br>
+
+<span>
+    Hackathon Demonstration • Synthetic Lender Data
+</span>
+
+</footer>
+
+<script>
+
+    /* =====================================================
+       CONFIGURATION
+    ===================================================== */
+
+    const API_BASE_URL = "http://127.0.0.1:8000";
+
+
+    /* =====================================================
+       APPLICATION STATE
+    ===================================================== */
+
+    let loanTypes = [];
+
+    let selectedLoanType = null;
+
+    let currentProfileId = null;
+
+    let currentBanks = [];
+
+    let selectedBankId = null;
+
+
+    /* =====================================================
+       PAGE NAVIGATION
+    ===================================================== */
+
+    function startApplication() {
+
+        document.getElementById("landingPage").style.display = "none";
+
+        document.getElementById("applicationPage").style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        loadLoanTypes();
+
+    }
+
+
+    function goHome() {
+
+        document.getElementById("landingPage").style.display = "block";
+
+        document.getElementById("applicationPage").style.display = "none";
+
+        document.getElementById("resultsPage").style.display = "none";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    function scrollToFeatures() {
+
+        document.getElementById("features").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =====================================================
+       LOAD LOAN TYPES
+    ===================================================== */
+
+    async function loadLoanTypes() {
+
+        const container =
+            document.getElementById("loanTypeContainer");
+
+        try {
+
+            const response =
+                await fetch(`${API_BASE_URL}/loan-types`);
+
+            if (!response.ok) {
+
+                throw new Error(
+                    "Unable to load loan types."
+                );
+
+            }
+
+            const result = await response.json();
+
+            loanTypes =
+                Array.isArray(result)
+                    ? result
+                    : (result.loan_types || []);
+
+            renderLoanTypes();
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            container.innerHTML = `
+                <div style="color:#dc2626;">
+                    Unable to connect to LoanSaathi backend.
+                    Make sure FastAPI is running on port 8000.
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       RENDER LOAN TYPES
+    ===================================================== */
+
+    function renderLoanTypes() {
+
+        const container =
+            document.getElementById("loanTypeContainer");
+
+        container.innerHTML = "";
+
+        loanTypes.forEach(loan => {
+
+            const card =
+                document.createElement("div");
+
+            card.className = "loan-type-card";
+
+            card.dataset.id = loan.id;
+
+            card.innerHTML = `
+
+                <h3>${loan.name}</h3>
+
+                <p>
+                    ${loan.description || ""}
+                </p>
+
+                <span class="loan-type-badge">
+                    ${formatCollateral(loan.collateral_status)}
+                </span>
+
+            `;
+
+            card.onclick = () => {
+
+                selectLoanType(loan);
+
+            };
+
+            container.appendChild(card);
+
+        });
+
+    }
+
+
+    function formatCollateral(status) {
+
+        if (status === "REQUIRED") {
+
+            return "Collateral Required";
+
+        }
+
+        if (status === "CONDITIONAL") {
+
+            return "Collateral May Apply";
+
+        }
+
+        return "No Collateral";
+
+    }
+
+
+    /* =====================================================
+       SELECT LOAN TYPE
+    ===================================================== */
+
+    function selectLoanType(loan) {
+
+        selectedLoanType = loan;
+
+        document
+            .querySelectorAll(".loan-type-card")
+            .forEach(card => {
+
+                card.classList.remove("selected");
+
+            });
+
+
+        const selectedCard =
+            document.querySelector(
+                `.loan-type-card[data-id="${loan.id}"]`
+            );
+
+
+        if (selectedCard) {
+
+            selectedCard.classList.add("selected");
+
+        }
+
+
+        hideAllConditionalSections();
+
+
+        switch (loan.name) {
+
+            case "Home Loan":
+
+                showSection("homeSection");
+
+                break;
+
+
+            case "Car/Vehicle Loan":
+
+                showSection("vehicleSection");
+
+                break;
+
+
+            case "Education Loan":
+
+                showSection("educationSection");
+
+                break;
+
+
+            case "Personal Loan":
+
+                // Personal loan intentionally
+                // has no asset section.
+
+                break;
+
+
+            case "Business Loan":
+
+                showSection("businessSection");
+
+                break;
+
+
+            case "Gold Loan":
+
+                showSection("goldSection");
+
+                break;
+
+        }
+
+    }
+
+
+    function hideAllConditionalSections() {
+
+        const sections = [
+
+            "homeSection",
+            "vehicleSection",
+            "educationSection",
+            "businessSection",
+            "goldSection"
+
+        ];
+
+        sections.forEach(id => {
+
+            document.getElementById(id).style.display = "none";
+
+        });
+
+    }
+
+
+    function showSection(id) {
+
+        document.getElementById(id).style.display = "block";
+
+    }
+
+
+    /* =====================================================
+       VALIDATION
+    ===================================================== */
+
+    function validateApplication() {
+
+        const requiredFields = [
+
+            ["name", "Name"],
+            ["age", "Age"],
+            ["loanAmount", "Requested Amount"],
+            ["tenure", "Tenure"],
+            ["loanPurpose", "Loan Purpose"],
+            ["employmentType", "Employment Type"],
+            ["monthlyIncome", "Monthly Income"],
+            ["employmentDuration", "Employment Duration"],
+            ["existingEmi", "Existing EMI"],
+            ["monthlyExpenses", "Monthly Expenses"],
+            ["creditScore", "Credit Score"]
+
+        ];
+
+
+        for (const [id, label] of requiredFields) {
+
+            const value =
+                document.getElementById(id).value.trim();
+
+            if (!value) {
+
+                showError(
+                    `${label} is required.`
+                );
+
+                document
+                    .getElementById(id)
+                    .focus();
+
+                return false;
+
+            }
+
+        }
+
+
+        if (!selectedLoanType) {
+
+            showError(
+                "Please select a loan type."
+            );
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+
+    function showError(message) {
+
+        const box =
+            document.getElementById("formError");
+
+        box.textContent = message;
+
+        box.style.display = "block";
+
+    }
+
+
+    function hideError() {
+
+        document
+            .getElementById("formError")
+            .style.display = "none";
+
+    }
+
+
+    /* =====================================================
+       CREATE PROFILE
+    ===================================================== */
+
+    async function submitApplication() {
+
+        hideError();
+
+
+        if (!validateApplication()) {
+
+            return;
+
+        }
+
+
+        const loading =
+            document.getElementById("formLoading");
+
+        loading.style.display = "block";
+
+
+        const data = {
+
+            name:
+                document.getElementById("name").value.trim(),
+
+            age:
+                Number(
+                    document.getElementById("age").value
+                ),
+
+            loan_type_id:
+                Number(selectedLoanType.id),
+
+            employment_type:
+                document.getElementById("employmentType").value,
+
+            monthly_income:
+                Number(
+                    document.getElementById("monthlyIncome").value
+                ),
+
+            employment_duration:
+                Number(
+                    document.getElementById("employmentDuration").value
+                ),
+
+            existing_emi:
+                Number(
+                    document.getElementById("existingEmi").value
+                ),
+
+            monthly_expenses:
+                Number(
+                    document.getElementById("monthlyExpenses").value
+                ),
+
+            credit_score:
+                Number(
+                    document.getElementById("creditScore").value
+                ),
+
+            loan_amount:
+                Number(
+                    document.getElementById("loanAmount").value
+                ),
+
+            tenure:
+                Number(
+                    document.getElementById("tenure").value
+                ),
+
+            loan_purpose:
+                document.getElementById("loanPurpose").value.trim()
+
+        };
+
+
+        addAssetData(data);
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE_URL}/loan-profile`,
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(data)
+                    }
+                );
+
+
+            const result =
+                await response.json();
+
+
+            if (!response.ok) {
+
+                throw new Error(
+                    result.detail ||
+                    "Unable to create loan profile."
+                );
+
+            }
+
+
+            currentProfileId =
+                result.profile_id;
+
+
+            document
+                .getElementById("applicationPage")
+                .style.display = "none";
+
+
+            document
+                .getElementById("resultsPage")
+                .style.display = "block";
+
+
+            updateSteps();
+
+
+            await loadBankMatches();
+
+        }
+
+
+        catch (error) {
+
+            console.error(error);
+
+            showError(
+                error.message ||
+                "Something went wrong."
+            );
+
+        }
+
+
+        finally {
+
+            loading.style.display = "none";
+
+        }
+
+    }
+
+
+    /* =====================================================
+       ASSET DATA
+    ===================================================== */
+
+    function addAssetData(data) {
+
+        if (!selectedLoanType) {
+
+            return;
+
+        }
+
+
+        switch (selectedLoanType.name) {
+
+
+            case "Home Loan":
+
+                data.asset_type =
+                    "Property/House";
+
+                data.asset_value =
+                    numberOrNull("propertyValue");
+
+                data.property_type =
+                    valueOrNull("propertyType");
+
+                data.property_location =
+                    valueOrNull("propertyLocation");
+
+                break;
+
+
+            case "Car/Vehicle Loan":
+
+                data.asset_type =
+                    "Vehicle";
+
+                data.vehicle_type =
+                    valueOrNull("vehicleType");
+
+                data.vehicle_model =
+                    valueOrNull("vehicleModel");
+
+                data.vehicle_price =
+                    numberOrNull("vehiclePrice");
+
+                break;
+
+
+            case "Education Loan":
+
+                data.asset_type =
+                    "Education/Academic Expenses";
+
+                data.education_course =
+                    valueOrNull("educationCourse");
+
+                data.education_institution =
+                    valueOrNull("educationInstitution");
+
+                data.education_cost =
+                    numberOrNull("educationCost");
+
+                break;
+
+
+            case "Business Loan":
+
+                data.asset_type =
+                    "Business Asset/Property";
+
+                data.business_type =
+                    valueOrNull("businessType");
+
+                data.business_name =
+                    valueOrNull("businessName");
+
+                data.business_annual_turnover =
+                    numberOrNull("businessTurnover");
+
+                break;
+
+
+            case "Gold Loan":
+
+                data.asset_type =
+                    "Gold";
+
+                data.gold_weight =
+                    numberOrNull("goldWeight");
+
+                data.gold_value =
+                    numberOrNull("goldValue");
+
+                data.asset_value =
+                    numberOrNull("goldValue");
+
+                break;
+
+
+            case "Personal Loan":
+
+                // No additional asset data.
+
+                break;
+
+        }
+
+    }
+
+
+    function valueOrNull(id) {
+
+        const value =
+            document.getElementById(id).value.trim();
+
+        return value || null;
+
+    }
+
+
+    function numberOrNull(id) {
+
+        const value =
+            document.getElementById(id).value;
+
+        if (!value) {
+
+            return null;
+
+        }
+
+        return Number(value);
+
+    }
+
+
+    /* =====================================================
+       BANK MATCHES
+    ===================================================== */
+
+    async function loadBankMatches() {
+
+        const container =
+            document.getElementById("bankResults");
+
+        container.innerHTML = `
+            <div style="padding:20px;">
+                Finding suitable lender profiles...
+            </div>
+        `;
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE_URL}/bank-matches/${currentProfileId}`
+                );
+
+
+            if (!response.ok) {
+
+                const error =
+                    await response.json();
+
+                throw new Error(
+                    error.detail ||
+                    "Unable to calculate lender matches."
+                );
+
+            }
+
+
+            const result =
+                await response.json();
+
+
+            renderEligibility(result);
+
+            currentBanks =
+                result.matches || result.banks || result;
+
+
+            renderBanks(currentBanks);
+
+        }
+
+
+        catch (error) {
+
+            console.error(error);
+
+            container.innerHTML = `
+                <div style="color:#dc2626;">
+                    ${error.message}
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       ELIGIBILITY
+    ===================================================== */
+
+    function renderEligibility(result) {
+
+        const metrics =
+            document.getElementById("eligibilityMetrics");
+
+
+        const requested =
+            Number(
+                result.requested_amount ||
+                document.getElementById("loanAmount").value
+            );
+
+
+        let eligibility =
+            Number(
+                result.estimated_eligible_amount ||
+                result.eligible_amount ||
+                0
+            );
+
+
+        let message =
+            result.message ||
+            "Eligibility estimate calculated successfully.";
+
+
+        metrics.innerHTML = `
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Requested Amount
+                </div>
+
+                <div class="metric-value">
+                    ₹${formatNumber(requested)}
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Estimated Eligibility
+                </div>
+
+                <div class="metric-value">
+                    ₹${formatNumber(eligibility)}
+                </div>
+
+            </div>
+
+
+            <div class="metric">
+
+                <div class="metric-label">
+                    Status
+                </div>
+
+                <div class="metric-value"
+                     style="font-size:17px;">
+
+                    ${formatStatus(
+                        result.status ||
+                        "ESTIMATED"
+                    )}
+
+                </div>
+
+            </div>
+
+        `;
+
+
+        document
+            .getElementById("eligibilityMessage")
+            .textContent = message;
+
+
+        const assistance =
+            document.getElementById("assistanceCard");
+
+
+        if (requested > eligibility) {
+
+            assistance.style.display = "block";
+
+        }
+
+        else {
+
+            assistance.style.display = "none";
+
+        }
+
+    }
+
+
+    function formatStatus(status) {
+
+        return status
+            .replaceAll("_", " ");
+
+    }
+
+
+    /* =====================================================
+       BANK CARDS
+    ===================================================== */
+
+    function renderBanks(banks) {
+
+        const container =
+            document.getElementById("bankResults");
+
+        container.innerHTML = "";
+
+
+        if (!banks || banks.length === 0) {
+
+            container.innerHTML = `
+                <div>
+                    No matching lender profiles found.
+                </div>
+            `;
+
+            return;
+
+        }
+
+
+        banks.forEach(item => {
+
+            const bank =
+                item.bank || item;
+
+            const card =
+                document.createElement("div");
+
+            card.className = "bank-card";
+
+
+            const rawMatchScore =
+                item.match_score ??
+                item.fit_score ??
+                item.score ??
+                bank.match_score ??
+                bank.fit_score ??
+                0;
+
+            const fitScore =
+                Math.max(
+                    0,
+                    Math.min(100, Math.round(Number(rawMatchScore) || 0))
+                );
+
+
+            const reasons =
+                item.reasons ||
+                item.reason ||
+                [];
+
+
+            let reasonArray = [];
+
+            if (Array.isArray(reasons)) {
+
+                reasonArray = reasons;
+
+            }
+
+            else if (typeof reasons === "string") {
+
+                reasonArray = [reasons];
+
+            }
+
+
+            const reasonHtml =
+                reasonArray
+                    .map(reason => `
+                        <li>✓ ${reason}</li>
+                    `)
+                    .join("");
+
+
+            card.innerHTML = `
+
+                <div class="bank-top">
+
+                    <div>
+
+                        <div class="bank-name">
+                            ${bank.name || "Demo Lender"}
+                        </div>
+
+                        <div
+                            style="
+                            color:#64748b;
+                            font-size:11px;
+                            margin-top:3px;
+                            "
+                        >
+                            Synthetic lender profile
+                        </div>
+
+                    </div>
+
+                    <div class="demo-badge">
+                        DEMO DATA
+                    </div>
+
+                </div>
+
+
+                <div class="fit-score">
+                    ${fitScore}% Match
+                </div>
+
+
+                <ul class="bank-reasons">
+                    ${reasonHtml}
+                </ul>
+
+
+                <div class="bank-details">
+
+                    <div class="bank-detail">
+
+                        <span>
+                            Interest Rate
+                        </span>
+
+                        <strong>
+                            ${bank.interest_rate ?? "-"}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="bank-detail">
+
+                        <span>
+                            Processing Fee
+                        </span>
+
+                        <strong>
+                            ${bank.processing_fee ?? "-"}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="bank-detail">
+
+                        <span>
+                            Maximum Loan Bank Provides
+                        </span>
+
+                        <strong>
+                            ₹${formatNumber(
+                                bank.max_loan_amount || 0
+                            )}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="bank-detail">
+
+                        <span>
+                            Requested Tenure
+                        </span>
+
+                        <strong>
+                            ${item.requested_tenure ?? "-"} months
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    class="primary-btn"
+                    style="width:100%;"
+                    onclick="selectBank(${bank.id})"
+                >
+                    Select This Lender →
+                </button>
+
+            `;
+
+
+            container.appendChild(card);
+
+        });
+
+    }
+
+
+    /* =====================================================
+       SELECT BANK
+    ===================================================== */
+
+    async function selectBank(bankId) {
+
+        selectedBankId = bankId;
+
+
+        document
+            .querySelectorAll(".bank-card")
+            .forEach(card => {
+
+                card.classList.remove("selected");
+
+            });
+
+
+        const selectedBank =
+            currentBanks.find(item => {
+
+                const bank =
+                    item.bank || item;
+
+                return Number(bank.id) === Number(bankId);
+
+            });
+
+
+        const bank =
+            selectedBank?.bank ||
+            selectedBank;
+
+
+        if (!bank) {
+
+            return;
+
+        }
+
+
+        document
+            .getElementById("selectedBankName")
+            .textContent =
+            `${bank.name} • Demo lender profile`;
+
+
+        await loadEMI(bankId);
+
+        await loadDocuments(bankId);
+
+
+        document
+            .getElementById("finalSection")
+            .style.display = "block";
+
+
+        updateSteps(5);
+
+        window.scrollTo({
+            top:
+                document
+                    .getElementById("emiSection")
+                    .offsetTop - 100,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =====================================================
+       EMI
+    ===================================================== */
+
+    async function loadEMI(bankId) {
+
+        const section =
+            document.getElementById("emiSection");
+
+        const metrics =
+            document.getElementById("emiMetrics");
+
+
+        section.style.display = "block";
+
+
+        metrics.innerHTML =
+            "<div>Calculating EMI...</div>";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE_URL}/emi/${currentProfileId}/${bankId}`
+                );
+
+
+            if (!response.ok) {
+
+                const error =
+                    await response.json();
+
+                throw new Error(
+                    error.detail ||
+                    "Unable to calculate EMI."
+                );
+
+            }
+
+
+            const result =
+                await response.json();
+
+
+            metrics.innerHTML = `
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Requested Amount
+                    </div>
+
+                    <div class="metric-value">
+                        ₹${formatNumber(
+                            result.loan_amount ||
+                            document.getElementById("loanAmount").value
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Monthly EMI
+                    </div>
+
+                    <div class="metric-value">
+                        ₹${formatNumber(
+                            result.monthly_emi ||
+                            result.emi ||
+                            0
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Total Interest
+                    </div>
+
+                    <div class="metric-value">
+                        ₹${formatNumber(
+                            result.total_interest ||
+                            0
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Total Payment
+                    </div>
+
+                    <div class="metric-value">
+                        ₹${formatNumber(
+                            result.total_payment ||
+                            0
+                        )}
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Interest Rate
+                    </div>
+
+                    <div class="metric-value">
+                        ${result.interest_rate ?? "-"}%
+                    </div>
+
+                </div>
+
+
+                <div class="metric">
+
+                    <div class="metric-label">
+                        Processing Fee
+                    </div>
+
+                    <div class="metric-value">
+                        ${result.processing_fee ?? "-"}%
+                    </div>
+
+                </div>
+
+            `;
+
+        }
+
+
+        catch (error) {
+
+            metrics.innerHTML = `
+                <div style="color:#dc2626;">
+                    ${error.message}
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       DOCUMENTS
+    ===================================================== */
+
+    async function loadDocuments(bankId) {
+
+        const section =
+            document.getElementById("documentsSection");
+
+        const list =
+            document.getElementById("documentsList");
+
+
+        section.style.display = "block";
+
+
+        list.innerHTML =
+            "Loading documents...";
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `${API_BASE_URL}/documents/${bankId}`
+                );
+
+
+            if (!response.ok) {
+
+                const error =
+                    await response.json();
+
+                throw new Error(
+                    error.detail ||
+                    "Unable to load documents."
+                );
+
+            }
+
+
+            const documents =
+                await response.json();
+
+
+            list.innerHTML = "";
+
+
+            if (!documents || documents.length === 0) {
+
+                list.innerHTML = `
+                    <p style="color:#64748b;">
+                        No document information available
+                        for this demo lender profile.
+                    </p>
+                `;
+
+                return;
+
+            }
+
+
+            documents.forEach(doc => {
+
+                const div =
+                    document.createElement("div");
+
+                div.className =
+                    "document-item";
+
+
+                div.innerHTML = `
+
+                    <div>
+
+                        <div class="document-name">
+                            ${doc.document_name}
+                        </div>
+
+                        <div class="document-description">
+                            ${doc.description || ""}
+                        </div>
+
+                    </div>
+
+
+                    <div class="document-status">
+                        REQUIRED
+                    </div>
+
+                `;
+
+
+                list.appendChild(div);
+
+            });
+
+
+            document
+                .getElementById("documentsBankName")
+                .textContent =
+                "Documents associated with the selected demo lender profile.";
+
+        }
+
+
+        catch (error) {
+
+            list.innerHTML = `
+                <div style="color:#dc2626;">
+                    ${error.message}
+                </div>
+            `;
+
+        }
+
+    }
+
+
+    /* =====================================================
+       STEPPER
+    ===================================================== */
+
+    function updateSteps(activeStep = 3) {
+
+        for (let i = 1; i <= 5; i++) {
+
+            const step =
+                document.getElementById(`step${i}`);
+
+            if (!step) {
+
+                continue;
+
+            }
+
+
+            step.classList.remove("active");
+
+            step.classList.remove("completed");
+
+
+            if (i < activeStep) {
+
+                step.classList.add("completed");
+
+            }
+
+
+            if (i === activeStep) {
+
+                step.classList.add("active");
+
+            }
+
+        }
+
+    }
+
+
+    /* =====================================================
+       FORMATTERS
+    ===================================================== */
+
+    function formatNumber(value) {
+
+        const number =
+            Number(value || 0);
+
+
+        return number.toLocaleString("en-IN");
+
+    }
+
+
+    /* =====================================================
+       STARTUP
+    ===================================================== */
+
+    console.log(
+        "LoanSaathi AI frontend loaded."
+    );
+
+</script>
+
+</body>
+</html>
